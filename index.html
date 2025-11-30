@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Upload Host</title>
+
+<link rel="stylesheet" href="resources/dropzone.min.css">
+<script src="resources/jquery-3.7.1.min.js"></script>
+<script src="resources/dropzone.min.js"></script>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f0f6ff;
+  padding: 40px;
+}
+.box {
+  width: 60%;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2 style="text-align:center;">Upload Files (Max 200 MB)</h2>
+
+  <form action="upload.php" 
+        class="dropzone" 
+        id="myDropzone">
+  </form>
+
+  <div id="linkArea" style="margin-top:20px; display:none;">
+    <h3>File uploaded!</h3>
+    <p>Your file URL:</p>
+    <input id="fileLink" style="width:100%; padding:7px;">
+  </div>
+</div>
+
+<script>
+Dropzone.options.myDropzone = {
+    maxFilesize: 200, // MB
+    success: function(file, response) {
+        $("#linkArea").show();
+        $("#fileLink").val(response);
+    }
+};
+</script>
+
+</body>
+</html>
